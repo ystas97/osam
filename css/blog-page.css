@@ -190,6 +190,22 @@
   white-space: nowrap;
 }
 
+/* Vacancy hero video */
+.post-video {
+  width: min(100%, 400px);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #000;
+}
+
+.post-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+
 /* CTA + related cards */
 .post-cta {
   display: grid;
