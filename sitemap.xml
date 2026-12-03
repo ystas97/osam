@@ -8,9 +8,21 @@
   </url>
   <url>
     <loc>https://osamdesign.com/insights/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamdesign.com/vacancies/ui-ux-designer/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamdesign.com/vacancies/smm-manager/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://osamdesign.com/insights/ai-for-designers-what-actually-helps/</loc>

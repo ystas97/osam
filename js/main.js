@@ -5,9 +5,54 @@
   initCareerPopup();
   initCasePage();
   initCarousels();
+  initBlogTabs();
 
   if (form) {
     initContactForm(form);
+  }
+
+  function initBlogTabs() {
+    const root = document.querySelector("[data-blog-tabs]");
+    if (!root) return;
+    const tabs = [...root.querySelectorAll("[data-blog-tab]")];
+    const panels = [...document.querySelectorAll("[data-blog-panel]")];
+
+    const select = (name, { updateHash = false, focus = false } = {}) => {
+      tabs.forEach((tab) => {
+        const on = tab.dataset.blogTab === name;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (on && focus) tab.focus();
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.blogPanel !== name;
+      });
+      if (updateHash) {
+        history.replaceState(
+          null,
+          "",
+          name === "articles" ? window.location.pathname : `#${name}`
+        );
+      }
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () =>
+        select(tab.dataset.blogTab, { updateHash: true })
+      );
+      tab.addEventListener("keydown", (event) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        const next = tabs[(index + step + tabs.length) % tabs.length];
+        select(next.dataset.blogTab, { updateHash: true, focus: true });
+      });
+    });
+
+    const fromHash = () =>
+      select(window.location.hash === "#vacancies" ? "vacancies" : "articles");
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
   }
 
   function initContactForm(formEl) {
@@ -376,8 +421,26 @@
       btn.addEventListener("click", () => overlay.open(btn))
     );
 
+    // "#career" opens the popup; "#career:ux-ui-designer" also preselects a role
+    const roleSlug = (value) =>
+      String(value || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
     const openFromHash = () => {
-      if (window.location.hash === "#career") overlay.open(null);
+      const match = /^#career(?::([a-z0-9-]+))?$/.exec(window.location.hash);
+      if (!match) return;
+      if (match[1]) {
+        formEl
+          .querySelectorAll('[data-career-group="role"] [data-career-chip]')
+          .forEach((chip) =>
+            chip.setAttribute(
+              "aria-pressed",
+              String(roleSlug(chip.dataset.value) === match[1])
+            )
+          );
+      }
+      overlay.open(null);
     };
     openFromHash();
     window.addEventListener("hashchange", openFromHash);

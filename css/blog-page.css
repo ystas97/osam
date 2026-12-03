@@ -360,6 +360,78 @@
   color: var(--muted);
 }
 
+/* Blog list tabs: Articles / Open vacancies */
+.blog-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -16px 0 24px;
+}
+
+.blog-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #ebebea;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.blog-tab:hover {
+  background: #e0e0de;
+}
+
+.blog-tab[aria-selected="true"] {
+  background: #232323;
+  color: #fff;
+}
+
+.blog-tab__count {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.blog-tab[aria-selected="true"] .blog-tab__count {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.blog-panel[hidden] {
+  display: none;
+}
+
+.blog-card__kicker {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.blog-card__lead {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.vacancy-note {
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.vacancy-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 @media (max-width: 899px) {
   .blog-badge {
     margin-top: 28px;
